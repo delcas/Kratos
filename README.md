@@ -61,7 +61,7 @@ Las IA en línea necesitan tu propia clave de API y cobran a tu cuenta. La clave
 
 Necesitas Windows de 64 bits y:
 
-1. **Rust 1.89 o más nuevo**, desde [rustup.rs](https://rustup.rs).
+1. **Rust**, desde [rustup.rs](https://rustup.rs). La primera vez descarga sola la versión que fija `rust-toolchain.toml`.
 2. **Herramientas de C++ de Visual Studio** (Build Tools, opción "Desarrollo para el escritorio con C++"). El instalador de Rust ofrece ponerlas. Hacen falta para enlazar y para compilar SQLite.
 3. **[NSIS 3](https://nsis.sourceforge.io)**, solo si quieres crear el instalador.
 

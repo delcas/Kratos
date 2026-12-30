@@ -1,0 +1,6 @@
+# Versión de Rust con la que se compila y se revisa Kratos. rustup la instala sola.
+# Al subirla, corrige primero los avisos nuevos de clippy.
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
