@@ -1,0 +1,41 @@
+# Al subir una etiqueta como v0.2.1, compila y deja un borrador de versión para revisarlo y publicarlo a mano.
+name: Publicar
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      - name: La etiqueta debe coincidir con la versión
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          $n = (Select-String -Path instalador/kratos.nsi -Pattern '!define VER "(.+)"').Matches[0].Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME -or $v -ne $n) { Write-Error "Etiqueta $env:GITHUB_REF_NAME, Cargo.toml $v, instalador $n"; exit 1 }
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - name: Instalador
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress }
+          & $nsis /INPUTCHARSET UTF8 instalador\kratos.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $h = (Get-FileHash instalador\Instalar-Kratos.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  Instalar-Kratos.exe" | Out-File -Encoding ascii instalador\SHA256.txt
+      - name: Borrador de la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME instalador/Instalar-Kratos.exe instalador/SHA256.txt --repo $env:GITHUB_REPOSITORY --draft --verify-tag --title "Kratos $env:GITHUB_REF_NAME" --notes "Los cambios están en CHANGELOG.md."

@@ -1,0 +1,14 @@
+/target/
+/instalador/*.exe
+/Instalar-Kratos.exe
+
+# Datos locales: el historial de red y la configuración de la IA son privados
+*.db
+*.db-shm
+*.db-wal
+ia.json
+kratos_red_*.csv
+
+.vscode/
+.idea/
+Thumbs.db

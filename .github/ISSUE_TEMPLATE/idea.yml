@@ -1,0 +1,11 @@
+name: Una idea
+description: Algo que Kratos podría hacer o explicar mejor
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: Qué problema tienes, description: Cuenta la situación antes que la solución. }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Qué propones }

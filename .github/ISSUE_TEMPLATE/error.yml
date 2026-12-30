@@ -1,0 +1,27 @@
+name: Algo falla
+description: Kratos se cierra, muestra un error o un dato equivocado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Antes de pegar capturas, tapa tu nombre de usuario, tus claves y los destinos de red que no quieras mostrar. Si es una falla de seguridad, no la escribas aquí: mira SECURITY.md."
+  - type: textarea
+    id: pasa
+    attributes: { label: Qué pasa, description: Qué hiciste y qué salió. Copia el mensaje de error si hay uno. }
+    validations: { required: true }
+  - type: textarea
+    id: esperabas
+    attributes: { label: Qué esperabas }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Versión de Kratos, description: Está al final de Ajustes. }
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes: { label: Versión de Windows, description: "Sale con Windows + R, winver.", placeholder: "Windows 11 24H2" }
+    validations: { required: true }
+  - type: dropdown
+    id: modo
+    attributes: { label: Cómo lo usas, options: [Instalado con el servicio, Instalado sin el servicio, Compilado por mí] }
+    validations: { required: true }

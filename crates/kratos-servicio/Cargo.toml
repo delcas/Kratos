@@ -1,0 +1,16 @@
+[package]
+name = "kratos-servicio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description.workspace = true
+publish = false
+
+[dependencies]
+kratos-core.workspace = true
+anyhow.workspace = true
+windows-service = "0.8"
+
+[build-dependencies]
+winresource = "0.1"
